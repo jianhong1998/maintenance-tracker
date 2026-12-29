@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/playwright:v1.66.1-jammy
 
 # Install pnpm (matches CircleCI install)
-RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+RUN npm install -g pnpm@9.15.9
 
 # No `just` needed: global-setup.ts only wipes the Firebase emulator (per-test
 # users isolate user-scoped data). The pipeline resets Postgres out-of-band via
