@@ -46,12 +46,13 @@ describe('Dialog', () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it('calls onOpenChange(false) when the overlay is clicked', () => {
+  it('calls onOpenChange(false) when the overlay is clicked', async () => {
     // Radix DismissableLayer (deferPointerDownOutside: true) registers its pointerdown
     // listener after a setTimeout(0). Use fake timers to activate that listener, then
     // simulate the full pointerdown -> click sequence a real user produces on the
     // overlay: the pointerdown is observed by the now-registered listener, and the
-    // dismiss is dispatched synchronously on the following click.
+    // dismiss is dispatched on the following click. For untrusted events (fireEvent)
+    // Radix defers that dispatch by one microtask, so flush it before asserting.
     vi.useFakeTimers();
     const onOpenChange = vi.fn();
     render(
@@ -72,6 +73,7 @@ describe('Dialog', () => {
     fireEvent.pointerDown(overlay!);
     fireEvent.click(overlay!);
     vi.useRealTimers();
+    await Promise.resolve();
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
