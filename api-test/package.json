@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@project/types": "workspace:*",
-    "axios": "1.22.0"
+    "axios": "1.23.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -24,7 +24,7 @@
     "prettier": "^3.10.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^3.2.7"
   }
 }
